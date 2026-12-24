@@ -82,7 +82,7 @@
       lblGuardian: 'অভিভাবকের নাম *',
       lblPhone: 'মোবাইল নম্বর *',
       lblVisit: 'রোগীর ধরন *',
-      visitNew: 'নতুন রোগী (৳৬০০)',
+      visitNew: 'নতুন রোগী (৳৭০০)',
       visitOld: 'পুরাতন রোগী (৳৫০০)',
       lblProblem: 'সমস্যার সংক্ষেপ (ঐচ্ছিক)',
       btnSerialSubmit: 'টোকেন নিন ও WhatsApp-এ পাঠান',
@@ -110,6 +110,7 @@
       a4: 'শিশুর তীব্র শ্বাসকষ্ট, খিঁচুনি, অজ্ঞান হওয়া বা যেকোনো জরুরি অবস্থায় অনলাইন সিরিয়ালের জন্য অপেক্ষা না করে দ্রুত নিকটস্থ হাসপাতালের জরুরি বিভাগে নিয়ে যান।',
       chmKicker: 'চেম্বার ও যোগাযোগ',
       chmTitle: 'চেম্বারের ঠিকানা ও ফোন নম্বর',
+      onlyShimlaNote: 'পাবনায় বর্তমানে শুধুমাত্র শিমলা হাসপাতালেই নিয়মিত রোগী দেখেন।',
       chamberPlaceholder: 'চেম্বারের ছবি এখানে বসবে',
       mapBtn: 'Google Maps-এ দেখুন',
       photoCredit: 'ছবি: Pexels / Unsplash',
@@ -183,7 +184,7 @@
       lblGuardian: 'Guardian’s Name *',
       lblPhone: 'Mobile Number *',
       lblVisit: 'Visit Type *',
-      visitNew: 'New Patient (৳600)',
+      visitNew: 'New Patient (৳700)',
       visitOld: 'Follow-up (৳500)',
       lblProblem: 'Brief Note / Symptoms (Optional)',
       btnSerialSubmit: 'Get Token & Send to WhatsApp',
@@ -211,6 +212,7 @@
       a4: 'For severe breathing trouble, seizures, or any emergency, do not wait for an online serial — go directly to the nearest hospital emergency department.',
       chmKicker: 'Chamber & Contacts',
       chmTitle: 'Chamber Address & Phone Numbers',
+      onlyShimlaNote: 'Currently sees regular patients in Pabna only at Shimla Hospital.',
       chamberPlaceholder: 'Chamber photo will be placed here',
       mapBtn: 'Open in Google Maps',
       photoCredit: 'Photos: Pexels / Unsplash',
@@ -489,7 +491,7 @@
         var dateCount = records.filter(function (r) { return r.date === dateVal; }).length + 1;
         var seqStr = (dateCount < 10 ? '0' : '') + String(dateCount);
         var tokenCode = 'MKI-' + dateVal.replace(/-/g, '').slice(4) + '-' + seqStr;
-        var feeStr = visitType === 'old' ? '৳৫০০ (পুরাতন রোগী)' : '৳৬০০ (নতুন রোগী)';
+        var feeStr = visitType === 'old' ? '৳৫০০ (পুরাতন রোগী)' : '৳৭০০ (নতুন রোগী)';
         var unitLabel = ageUnit === 'month' ? (isEn ? 'Months' : 'মাস') : (isEn ? 'Years' : 'বছর');
         var ageFull = ageVal + ' ' + unitLabel;
 
@@ -516,7 +518,7 @@
         tk.textContent = (isEn ? 'Token: ' : 'টোকেন নং: ') + tokenCode;
         var det = document.createElement('div');
         det.textContent = (isEn
-          ? 'Child: ' + childName + ' • Date: ' + dateVal + ' (' + slotInfo.enSlot + ') • Fee: ' + (visitType === 'old' ? '৳500' : '৳600')
+          ? 'Child: ' + childName + ' • Date: ' + dateVal + ' (' + slotInfo.enSlot + ') • Fee: ' + (visitType === 'old' ? '৳500' : '৳700')
           : 'শিশু: ' + childName + ' • তারিখ: ' + toBanglaDigits(dateVal) + ' (' + slotInfo.bnSlot + ') • ফি: ' + feeStr);
         var note = document.createElement('small');
         note.style.display = 'block';
