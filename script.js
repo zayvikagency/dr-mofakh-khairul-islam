@@ -28,6 +28,11 @@
       navAbout: 'পরিচিতি',
       navSerial: 'সিরিয়াল',
       navChamber: 'চেম্বার',
+      navBlog: 'ব্লগ',
+      blogKicker: 'শিশু স্বাস্থ্য ব্লগ',
+      blogTitle: 'অভিভাবকদের জন্য শিশু স্বাস্থ্য পরামর্শ',
+      blogSub: 'নবজাতক, জ্বর-সর্দি-কাশি, ডায়রিয়া ও টিকা বিষয়ে সহজ বাংলায় প্রয়োজনীয় তথ্য।',
+      blogAllBtn: 'সবগুলো স্বাস্থ্য ব্লগ পড়ুন →',
       headerCta: 'সিরিয়াল নিন',
       docName: 'ডাঃ মোঃ মোফাখ খাইরুল ইসলাম',
       docSpecialty: 'নবজাতক, শিশু ও কিশোর রোগ বিশেষজ্ঞ',
@@ -130,6 +135,11 @@
       navAbout: 'About',
       navSerial: 'Serial',
       navChamber: 'Chamber',
+      navBlog: 'Blog',
+      blogKicker: 'Child Health Blog',
+      blogTitle: 'Parenting & Pediatric Health Guides',
+      blogSub: 'Practical articles in Bangla on newborn jaundice, fever, ORS for diarrhea, and vaccinations.',
+      blogAllBtn: 'Read All Articles →',
       headerCta: 'Book Serial',
       docName: 'Dr. Md. Mofakh Khairul Islam',
       docSpecialty: 'Newborn, Child & Adolescent Disease Specialist',
@@ -583,6 +593,19 @@
           box.appendChild(item);
         });
         box.hidden = false;
+      });
+    }
+
+    var bFilters = document.querySelectorAll('[data-blog-filter]');
+    if (bFilters.length) {
+      bFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-blog-filter');
+          bFilters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          document.querySelectorAll('[data-blog-cat]').forEach(function (card) {
+            card.hidden = !(cat === 'all' || card.getAttribute('data-blog-cat') === cat);
+          });
+        });
       });
     }
 
